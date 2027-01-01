@@ -46,7 +46,8 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .hero h1{font:700 clamp(32px,4.4vw,50px)/1.28 var(--serif);margin:0 0 8px;letter-spacing:.02em}
 .hero .en{font:12px/1 var(--mono);letter-spacing:.18em;color:#a9b7c7;margin:0 0 22px}
 .hero-lead{font-size:16px;line-height:1.95;color:#d5dde6;margin:0 0 22px}
-.hero-lead.note{font-size:13.5px;color:#aebccb;margin-top:-8px}
+.hero-note{font-size:13.5px;line-height:1.75;color:#243447;background:#f7f5ef;border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:11px 16px;margin:0 0 4px;max-width:820px}
+[data-theme="dark"] .hero-note{background:#243247;color:#e2e9f1}
 .hero-principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;max-width:620px}
 .pr{background:rgba(255,255,255,.055);border:1px solid rgba(212,177,115,.28);border-radius:6px;padding:9px 14px;text-align:center}
 .pr b{font:700 14px/1.4 var(--serif);color:#ecd6b2}
