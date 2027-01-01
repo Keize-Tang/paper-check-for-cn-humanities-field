@@ -1,0 +1,40 @@
+【Ctrl+F 检索词】劳丹脂｜疑为｜难以对这一残篇｜two Early New Persian manuscripts｜suggest the text is closely linked｜series of five prescriptions
+【核对对象】牛汝极：《吐鲁番出土叙利亚语、粟特语、回鹘语医药文献概述》，第141—147页。
+以下并列论文表述与参考资料原文，语气差异与数目出入仅供逐条复核，不作性质判断。
+
+一、林丽娟论文的转述（第141—142页）
+- 论文："将叙利亚语药方与盖伦《单方药力论》、希波克拉底《流行病论》等希腊原典逐句对勘""证明其译介链条为：希腊语原典→塞尔吉乌斯叙利亚语译本→吐鲁番东方教会写本"；药方写作"劳丹脂混入葡萄汁，与香桃木汁液调和"。
+- 林丽娟原文（中文，可直接核对）："研磨劳丹脂，佐以葡萄汁或【以】柽柳直至黏稠"；"'柽柳'（tamarisk）疑为'香桃木'（myrtle）之误……或许可被归因于这种混同"；"由于残篇保存下来的信息十分有限，我们难以对这一残篇中所抄写文本的编者身份及其材料来源做更准确的推测"。文中逐句对勘的是盖伦《论身体不同部位的复方药物》与希波克拉底《论妇科疾病》，未见《流行病论》。
+- 在线：https://www.daowen.com/book/content/235664125/9951740.html
+
+二、Sims-Williams 2011（第142页）
+- 论文：研究"两件……药学残篇""属于同一部写本的上下部分""与《医药之书》属于同源文本"。
+- 英文摘要原文："The German Turfan collection includes fragments of two Early New Persian manuscripts in Syriac script, a bilingual (Syriac and New Persian) Psalter and a pharmacological handbook containing prescriptions similar to those in the Syriac Book of Medicines"
+- 提请核对：两部写本一部为《诗篇》、一部为药学手册，原文用"相似"（similar），与"两件药学残篇""同源"的表述存在语气与对象差异。
+- 在线：https://doi.org/10.1017/S0041977X11000346
+
+三、Bi Bo（毕波）2021（第138、143—144页）
+- 论文："Bo Bi（毕波）""证实该方源自印度医学""与《成就薮》《八支心要集》高度契合"。
+- 英文摘要原文："The names of both diseases, and several ingredients used, suggest the text is closely linked to Indian medicine, especially Āyurveda."
+- 提请核对：原文为"提示密切相关"（suggest），未指定两部印度医典；作者字段为 BI BO，与"Bo Bi"顺序不同。
+- 在线：https://doi.org/10.1017/S1356186320000747
+
+四、Maróth 1984 相关转述（第141页）
+- 论文："残篇保存三则完整度不等的药方""所有药方均为外用涂抹剂，无内服方剂"。
+- Dickens 2021 转述原文："It contains a series of five prescriptions, of which the first and last are incomplete. The titles of four prescriptions are preserved..."
+- 提请核对：药方数目为五则与三则之别，建议对照原论文复核。
+- 在线：https://akjournals.com/downloadpdf/journals/062/74/4/article-p583.pdf
+
+五、Károly 2024 的 M152 保留语气（第145—147页）
+原文多处使用保留语气，论文表述则未保留：
+- "cannot be determined with certainty"（年代无法确定，可能13—14世纪）→ 写作"13—14世纪"
+- "The order of the two sides cannot be determined"（正反面顺序无法确定）→ 径直标注 recto/verso
+- "This word remains unclear"（katuruk 词义不明）→ "西域本土药用植物"
+- "Uncertain reading"（tagara 读法不确定）→ "飞燕草，借自梵语"
+- "tentatively argue" / bulagu "?" → "西域高发地方性病症"
+- "As a working hypothesis"（试探性假说）→ "提出重要假说……最核心的历史启示"
+- 在线：https://journals.uu.se/orientaliasuecana/article/view/525
+
+六、Kessel 2019 的对应出处（第142页）
+- 论文将"《医药之书》是标准医学教科书……吐鲁番新波斯语药学残篇正是其波斯语转写本"归于 Kessel 2019；曼彻斯特大学该章官方页可见内容为6—9世纪叙利亚医学综述，未见关于吐鲁番新波斯语残篇的考证。建议核对具体章节或页码。
+- 在线：https://research.manchester.ac.uk/en/publications/syriac-medicine
