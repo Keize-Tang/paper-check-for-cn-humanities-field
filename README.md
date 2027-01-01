@@ -42,13 +42,9 @@
 - `C05_abstract_body_conflict.txt` — 摘要正文与方向词对照
 - `C06_foreign_sources_comparison.txt` — 外文段语气与出处对照
 
-## 上传 GitHub 的步骤（网页操作，无需编程）
+## 访问方式
 
-1. 登录 GitHub，点右上角 **+ → New repository**。仓库名建议填英文，如 `citation-review-notes`；简介可写 `个人只读论文引注核对备忘，不接受投稿与评论`。选 **Public**，**不要**勾选 "Add a README file"，点 Create repository。
-2. 在新仓库页面点 **uploading an existing file**（或 Add file → Upload files），把本文件夹里的 `index.html`、`case-medicine.html`、`README.md` 和整个 `evidence/` 目录一起拖进上传框，点 **Commit changes**。
-3. 点 **Settings → Pages**，在 Build and deployment 的 Source 选 **Deploy from a branch**，Branch 选 `main`、目录选 `/ (root)`，点 Save。等 1—2 分钟，页面顶部会出现访问地址 `https://<用户名>.github.io/<仓库名>/`。
-4. 点 **Settings → Features**，取消勾选 **Issues、Discussions、Wiki、Projects**（Sponsorships 可关），只保留 **Pages**。这样仓库只有上传者能提交文件，访客只能阅读，不构成论坛或用户发布平台。
-5. 以后修改：在 GitHub 网页里点对应文件 → 铅笔图标编辑，或删除后重新上传覆盖；Pages 会自动更新。
+开启 GitHub Pages 后，网页版地址为 `https://<用户名>.github.io/<仓库名>/`；未开启时，仓库首页仅显示本 README 文本。仓库仅开放 Pages 阅读功能，Issues、Discussions、Wiki、Projects 均已关闭，不接受投稿与评论。
 
 ## 措辞与风险边界
 
