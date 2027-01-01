@@ -1,0 +1,8 @@
+【Ctrl+F 检索词】65 medical texts｜13 texts｜two from the Padmacintāmaṇidhāraṇīsūtra｜32 are of unknown origin｜65件
+【论文表述】《吐鲁番出土叙利亚语、粟特语、回鹘语医药文献概述》第147页：Knüppel（2013）整理德国收藏的 65 件回鹘语医学写本，13件出自《成就薮》、9件出自《八支心要集》、5件出自《瑜伽百论》、4件出自《金最上王经》，剩余32件来源不明；并将该经归入"印度阿输吠陀核心医典"。
+【参考资料原文】Károly 2024 开放获取论文第2页（期刊第29页）转述 Knüppel（2013）："Thirteen texts are from Ravigupta's Siddhasāra, nine from Vāgbhaṭa's Aṣṭāṅgahṛdayasaṃhitā, five from Pandita Vararuci's Yogaśataka, four from the Suvarṇabhāsottamasūtra, two from the Padmacintāmaṇidhāraṇīsūtra, and 32 are of unknown origin."
+【提请核对】
+1. 13+9+5+4+32=63，与"65 件"相差 2 件，疑漏抄"2件出自《莲华心陀罗尼经》"。
+2. 《金光明最胜王经》（Suvarṇabhāsottamasūtra）为佛经，归入"印度阿输吠陀核心医典"的分类建议复核。
+以上仅为数目与分类对照提醒，供作者与编辑部核对。
+【在线核验来源】https://journals.uu.se/orientaliasuecana/article/view/525
