@@ -5,8 +5,9 @@
 网站持有者并不掌握熟练的计算机编程知识，对于网站的设计可能存在不合理，希望理解。
 
 原则：AI辅助核对、分享讨论、不接受投稿。不设评论区、不开放访客上传；不转载论文全文，不作性质判断，不推断写作过程或主观动机。收到版本依据或勘误说明，即据以修订或撤下相关条目。
-**网站效果见https://keize-tang.github.io/paper-check-for-cn-humanities-field/
-**
+
+#网站效果见https://keize-tang.github.io/paper-check-for-cn-humanities-field/
+
 ## 目录结构
 
 ```
