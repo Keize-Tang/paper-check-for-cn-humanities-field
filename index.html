@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="文科论文引注核对备忘：公开论文与通行资料的逐字对照、原始网址索引与善意提醒措辞。只读档案，不设评论与投稿。">
+<title>文科论文引注核对备忘 · 善意提醒与原始出处索引</title>
+<style>
+  :root{
+    --paper:#f5f4ef; --surface:#ffffff; --surface-2:#faf9f5; --surface-3:#f1efe8;
+    --ink:#17212e; --ink-soft:#394554; --muted:#667282; --line:#e1dfd7; --line-strong:#cbc8bd;
+    --navy:#162a42; --navy-2:#203b5c; --gold:#a38042; --gold-soft:#f7f0e2;
+    --seal:#9b4343; --seal-bg:#fcf3f1; --seal-line:#ecd3ce;
+    --link:#23527c; --link-bg:#eef4f9; --ok:#2c6b50; --ok-bg:#eef7f1;
+    --shadow-sm:0 1px 2px rgba(20,32,48,.05),0 4px 14px rgba(20,32,48,.04);
+    --shadow-md:0 10px 34px rgba(20,32,48,.09);
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  [data-theme="dark"]{
+    --paper:#0d131c; --surface:#151e2a; --surface-2:#192432; --surface-3:#1e2a3a;
+    --ink:#e8edf3; --ink-soft:#c5d0dc; --muted:#8f9dac; --line:#2a3748; --line-strong:#3b4b5e;
+    --navy:#0d131c; --navy-2:#1b2d43; --gold:#d4b173; --gold-soft:#2a251b;
+    --seal:#e08d8d; --seal-bg:#2c1e20; --seal-line:#4b2f32;
+    --link:#8fc0ea; --link-bg:#1b2b3b; --ok:#7fc4a2; --ok-bg:#1a2c25;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.18);
+    --shadow-md:0 14px 40px rgba(0,0,0,.32);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:86px}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.78 var(--sans);
+    -webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+    background:linear-gradient(90deg,var(--gold),var(--seal));transition:width .08s linear}
+  .topbar{position:sticky;top:0;z-index:90;background:color-mix(in srgb,var(--surface) 88%,transparent);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:1180px;margin:auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:22px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .brand:hover{text-decoration:none}
+  .mark{width:32px;height:32px;border:1.5px solid var(--gold);border-radius:6px;display:grid;place-items:center;
+    font:700 13px/1 var(--serif);color:var(--gold);letter-spacing:.04em;background:var(--gold-soft)}
+  .brand span{font-family:var(--serif);font-size:16px;letter-spacing:.04em}
+  .topnav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  .topnav a{font-size:13.5px;color:var(--muted);padding:7px 11px;border-radius:6px;white-space:nowrap}
+  .topnav a:hover,.topnav a.active{color:var(--ink);background:var(--surface-3);text-decoration:none}
+  .theme-btn{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:7px;
+    padding:6px 10px;font-size:13px;cursor:pointer;white-space:nowrap;transition:.2s}
+  .theme-btn:hover{border-color:var(--gold);color:var(--gold)}
+  .wrap{max-width:1180px;margin:auto;padding:0 24px}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;background:var(--navy);color:#f2f3f0;
+    border-bottom:1px solid var(--line-strong)}
+  .hero:before{content:"";position:absolute;inset:0;opacity:.28;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:44px 44px}
+  .hero:after{content:"";position:absolute;right:-140px;top:-180px;width:640px;height:640px;border-radius:50%;
+    background:radial-gradient(circle,rgba(163,128,66,.24),transparent 68%);pointer-events:none}
+  [data-theme="dark"] .hero{background:#111c2a}
+  .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.35fr .85fr;gap:46px;
+    align-items:center;padding:74px 0 70px}
+  .kicker{font:700 11.5px/1 var(--mono);letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+  .hero h1{font:700 clamp(32px,4.2vw,52px)/1.28 var(--serif);margin:0 0 18px;letter-spacing:.01em}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero-lead{font-size:16px;line-height:1.9;color:#d5dde6;max-width:640px;margin:0 0 26px}
+  .pills{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:30px}
+  .pill{font-size:12.5px;padding:5px 12px;border:1px solid rgba(212,177,115,.45);border-radius:999px;
+    color:#e9d9ba;background:rgba(212,177,115,.08)}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:11px 20px;
+    border-radius:7px;border:1px solid transparent;cursor:pointer;transition:.2s}
+  .btn-primary{background:var(--gold);color:#17202c}
+  .btn-primary:hover{filter:brightness(1.08);text-decoration:none}
+  .btn-ghost{background:transparent;color:#eef2f6;border-color:rgba(255,255,255,.28)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);text-decoration:none}
+  .hero-card{background:rgba(255,255,255,.055);border:1px solid rgba(212,177,115,.32);border-radius:12px;
+    padding:26px 26px 22px;box-shadow:0 20px 50px rgba(0,0,0,.2);backdrop-filter:blur(6px)}
+  .hero-card .dossier-no{font:700 11px/1 var(--mono);letter-spacing:.18em;color:var(--gold);
+    display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:12px}
+  .hero-card h3{font:700 19px/1.5 var(--serif);margin:18px 0 6px}
+  .hero-card p{font-size:13px;color:#c8d3df;margin:0 0 14px;line-height:1.75}
+  .hero-line{display:flex;justify-content:space-between;font-size:12.5px;padding:7px 0;border-top:1px solid rgba(255,255,255,.1)}
+  .hero-line b{color:#f0dab6;font-weight:700}
+  .hero-seal{margin-top:16px;font-size:11.5px;color:#b9c6d4;font-style:italic}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:34px 0 56px;box-shadow:var(--shadow-sm)}
+  .stat{background:var(--surface);padding:22px 24px}
+  .stat b{font:700 30px/1.1 var(--serif);color:var(--navy);display:block}
+  [data-theme="dark"] .stat b{color:var(--gold)}
+  .stat span{font-size:12.5px;color:var(--muted);display:block;margin-top:6px}
+
+  /* SECTION HEAD */
+  .sec-head{display:flex;align-items:flex-end;gap:16px;margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .sec-no{font:700 12px/1 var(--mono);color:var(--gold);letter-spacing:.14em;padding-top:6px}
+  .sec-head h2{font:700 25px/1.35 var(--serif);margin:0;color:var(--ink)}
+  .sec-head p{margin:0 0 0 auto;font-size:13px;color:var(--muted);max-width:430px;text-align:right}
+
+  /* DOSSIER CARDS */
+  .dossiers{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:64px}
+  .dossier{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .dossier:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+  .dossier-top{height:5px;background:linear-gradient(90deg,var(--gold),var(--seal))}
+  .dossier-body{padding:26px 28px 24px;flex:1;display:flex;flex-direction:column}
+  .dossier-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+  .code{font:700 11px/1 var(--mono);letter-spacing:.14em;color:var(--gold);background:var(--gold-soft);
+    border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);padding:5px 8px;border-radius:4px}
+  .journal{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:4px;
+    background:var(--link-bg);color:var(--link);border:1px solid color-mix(in srgb,var(--link) 25%,transparent)}
+  .journal.plain{background:var(--surface-3);color:var(--muted);border-color:var(--line)}
+  .flag{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:4px;
+    background:var(--seal-bg);color:var(--seal);border:1px solid var(--seal-line)}
+  .dossier h3{font:700 21px/1.45 var(--serif);margin:0 0 8px}
+  .cite{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+  .cite a{font-family:var(--mono);font-size:11.5px;word-break:break-all}
+  .dossier p{font-size:14px;color:var(--ink-soft);margin:0 0 16px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:12.5px;
+    border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+  .kv dt{color:var(--muted)}
+  .kv dd{margin:0;color:var(--ink)}
+  .dossier-foot{display:flex;gap:14px;align-items:center;padding:14px 28px;background:var(--surface-2);
+    border-top:1px solid var(--line);font-size:13px}
+  .dossier-foot a{font-weight:600}
+
+  /* FILTER */
+  .toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--surface);
+    border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:18px;box-shadow:var(--shadow-sm)}
+  .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-size:13px;
+    padding:6px 13px;border-radius:999px;cursor:pointer;transition:.2s}
+  .chip:hover{border-color:var(--gold);color:var(--ink)}
+  .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  [data-theme="dark"] .chip.on{background:var(--gold);color:#16202c;border-color:var(--gold)}
+  .search{margin-left:auto;position:relative;min-width:230px}
+  .search input{width:100%;font:inherit;font-size:13px;padding:8px 12px 8px 32px;border-radius:7px;
+    border:1px solid var(--line);background:var(--surface-2);color:var(--ink);outline:none}
+  .search input:focus{border-color:var(--gold)}
+  .search svg{position:absolute;left:10px;top:11px;width:14px;height:14px;stroke:var(--muted)}
+  .toolbar-note{font-size:12px;color:var(--muted);margin-left:4px}
+
+  /* ENTRIES */
+  .entries{display:grid;gap:12px;margin-bottom:64px}
+  .entry{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+    box-shadow:var(--shadow-sm);transition:border-color .2s}
+  .entry[open]{border-color:var(--gold)}
+  .entry summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;align-items:center;
+    gap:13px;flex-wrap:wrap;user-select:none}
+  .entry summary::-webkit-details-marker{display:none}
+  .entry summary:hover{background:var(--surface-2)}
+  .eid{font:700 11.5px/1 var(--mono);color:#fff;background:var(--seal);padding:6px 9px;border-radius:4px;letter-spacing:.08em}
+  .entry[data-cat="ai"] .eid{background:var(--navy-2)}
+  .etitle{font-weight:700;font-size:15.5px;color:var(--ink);flex:1;min-width:240px}
+  .eloc{font-size:12px;color:var(--muted);white-space:nowrap}
+  .chev{width:16px;height:16px;stroke:var(--muted);transition:transform .2s;flex:none}
+  .entry[open] .chev{transform:rotate(180deg)}
+  .ebody{padding:0 20px 20px;border-top:1px solid var(--line)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .col{border:1px solid var(--line);border-radius:7px;padding:13px 15px;background:var(--surface-2);font-size:13.8px}
+  .col.claim{background:var(--seal-bg);border-color:var(--seal-line)}
+  .col.ref{background:var(--ok-bg);border-color:color-mix(in srgb,var(--ok) 22%,transparent)}
+  .lbl{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
+  .col.claim .lbl{color:var(--seal)}
+  .col.ref .lbl{color:var(--ok)}
+  .quote{font-family:var(--serif);line-height:1.85}
+  .note{margin-top:13px;background:var(--surface-3);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;
+    padding:11px 14px;font-size:13.5px;color:var(--ink-soft)}
+  .note b{color:var(--ink)}
+  .efoot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px;font-size:12.5px;color:var(--muted)}
+  .keys{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+  code{font:12px/1.4 var(--mono);background:var(--surface-3);border:1px solid var(--line);
+    padding:2px 6px;border-radius:4px;color:var(--ink)}
+  .srclinks{display:flex;gap:8px;flex-wrap:wrap}
+  .srclinks a{font-size:12px;padding:3px 9px;border-radius:4px;background:var(--link-bg);
+    border:1px solid color-mix(in srgb,var(--link) 22%,transparent);white-space:nowrap}
+  .evidence-link{font-size:12px;font-family:var(--mono)}
+
+  /* SOURCE REGISTRY */
+  .registry{background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:22px 26px;margin-bottom:64px;box-shadow:var(--shadow-sm)}
+  .reg-group{margin-bottom:20px}
+  .reg-group:last-child{margin-bottom:0}
+  .reg-group h4{font:700 14px/1 var(--serif);margin:0 0 10px;color:var(--gold);letter-spacing:.03em}
+  .reg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+  .reg li{font-size:12.5px;display:flex;gap:9px;align-items:baseline;padding:4px 0;border-bottom:1px dashed var(--line)}
+  .sid{font:700 11px/1 var(--mono);color:var(--gold);flex:none;min-width:34px}
+  .reg a{word-break:break-all}
+
+  /* STATEMENT */
+  .statements{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:64px}
+  .stmt{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 24px;
+    box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+  .stmt h4{font:700 17px/1.4 var(--serif);margin:0 0 12px;display:flex;align-items:center;gap:9px}
+  .stmt-text{font-family:var(--serif);font-size:14px;line-height:1.95;color:var(--ink-soft);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:15px 17px;margin:0 0 14px;flex:1}
+  .copy{align-self:flex-start;border:1px solid var(--navy);background:var(--navy);color:#fff;
+    font:inherit;font-size:12.5px;font-weight:600;padding:7px 15px;border-radius:6px;cursor:pointer;transition:.2s}
+  [data-theme="dark"] .copy{background:var(--gold);border-color:var(--gold);color:#16202c}
+  .copy:hover{opacity:.85}
+
+  /* POLICY + FILES */
+  .policy{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:34px}
+  .pol{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+  .pol .icon{width:30px;height:30px;border-radius:7px;background:var(--gold-soft);color:var(--gold);
+    display:grid;place-items:center;font:700 14px var(--serif);margin-bottom:10px}
+  .pol h4{margin:0 0 7px;font-size:15px}
+  .pol p{margin:0;font-size:13px;color:var(--muted)}
+  .filebox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 26px;margin-bottom:40px}
+  .filebox ul{columns:3;list-style:none;margin:12px 0 0;padding:0;font-size:13px}
+  .filebox li{margin:6px 0;break-inside:avoid;font-family:var(--mono)}
+  .filebox li a{word-break:break-all}
+  footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:12.5px;color:var(--muted)}
+  .foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s,transform .55s}
+  .reveal.show{opacity:1;transform:none}
+  @media (max-width:980px){
+    .hero-in{grid-template-columns:1fr;gap:28px;padding:52px 0 46px}
+    .stats{grid-template-columns:1fr 1fr}
+    .dossiers,.statements{grid-template-columns:1fr}
+    .policy{grid-template-columns:1fr}
+    .reg,.filebox ul{grid-template-columns:1fr;columns:1}
+    .sec-head{display:block}.sec-head p{margin:8px 0 0;text-align:left;max-width:none}
+  }
+  @media (max-width:640px){
+    .topbar-in{padding:0 14px;height:auto;min-height:58px;flex-wrap:wrap;gap:8px;padding-top:8px;padding-bottom:8px}
+    .topnav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+    .wrap{padding:0 14px}
+    .cols,.stats{grid-template-columns:1fr}
+    .search{margin-left:0;width:100%}
+    .hero h1{font-size:30px}
+  }
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+  @media print{
+    body{background:#fff}.topbar,.progress,.toolbar,.hero-actions,.copy,.chev{display:none}
+    .hero{background:#fff;color:#000}.hero-lead{color:#333}.hero-card{display:none}
+    .entry{break-inside:avoid;box-shadow:none}.dossier{break-inside:avoid;box-shadow:none}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top"><span class="mark">引</span><span>引注核对备忘</span></a>
+    <nav class="topnav" id="topnav">
+      <a href="#overview">收录概览</a>
+      <a href="#items">逐条对照</a>
+      <a href="#registry">原始来源</a>
+      <a href="#statement">善意措辞</a>
+      <a href="#about">站点边界</a>
+      <a href="#files">证据摘录</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题">◐ 深色</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <div class="kicker">Citation Review Dossier · 善意提醒档案</div>
+      <h1>把论文表述与<em>原始出处</em><br>摆在一起，让读者自己判断</h1>
+      <p class="hero-lead">本页整理两篇公开发表文科论文中若干处与通行典籍、书目或研究原文存在出入的表述。每一条都给出论文原句、参考资料原文、可检索的中文关键词与<strong>原始网址</strong>，谨供读者自行复核，并善意提请作者与编辑部留意。</p>
+      <div class="pills">
+        <span class="pill">只读静态档案</span>
+        <span class="pill">无评论 · 无投稿 · 无投票</span>
+        <span class="pill">善意提醒，不作定性</span>
+        <span class="pill">逐条附原始网址</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#items">查看逐条对照 ↓</a>
+        <a class="btn btn-ghost" href="#statement">复制善意提醒措辞</a>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="dossier-no"><span>ARCHIVE / 2026—2027</span><span>NO. 01—02</span></div>
+      <h3>两篇论文，两种核对线索</h3>
+      <p>一篇为中文典籍与中文书目的引注核对；一篇涉及文本内部一致性与疑似生成式写作特征。两类线索分开陈列，均只提出核对建议。</p>
+      <div class="hero-line"><span>档案 A · 刊物等级</span><b>CSSCI 扩展版（2025—2026）</b></div>
+      <div class="hero-line"><span>档案 C · 刊物等级</span><b>省级专业期刊（未入 C 刊）</b></div>
+      <div class="hero-line"><span>核对条目 / 原始网址</span><b>12 条 / 30 处</b></div>
+      <div class="hero-seal">"引文核对只是起点，任何结论都应以原刊与作者说明为准。"</div>
+    </aside>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats reveal">
+    <div class="stat"><b>02</b><span>收录论文备忘（A、C 两篇）</span></div>
+    <div class="stat"><b>12</b><span>逐字对照与核对提醒条目</span></div>
+    <div class="stat"><b>30</b><span>公开原始网址索引</span></div>
+    <div class="stat"><b>00</b><span>用户生成内容与互动入口</span></div>
+  </div>
+
+  <section id="overview" class="reveal">
+    <div class="sec-head"><span class="sec-no">01 / OVERVIEW</span><h2>收录概览</h2>
+      <p>刊物等级以官方公告与公开期刊数据库为准，等级来源网址见下方卡片及「原始来源」一节。</p></div>
+    <div class="dossiers">
+
+      <article class="dossier" id="case-a">
+        <div class="dossier-top"></div>
+        <div class="dossier-body">
+          <div class="dossier-meta">
+            <span class="code">档案 A</span>
+            <span class="journal">CSSCI（2025—2026）扩展版来源期刊 · AMI 入库</span>
+            <span class="flag">7 处引注提请核对</span>
+          </div>
+          <h3>《观象授时与天道秩序——昆仑文化的形成演变与文明建构》</h3>
+          <p class="cite">《中华民族共同体研究》2026 年第 4 期，第 66—75 页 · <a href="https://mzgt.cbpt.cnki.net/WKA/WebPublication/index.aspx" target="_blank" rel="noopener">期刊目录 ↗</a> · <a href="https://www.neac.gov.cn/seac/xwzx/202509/1182887.shtml" target="_blank" rel="noopener">CSSCI 等级公告 ↗</a></p>
+          <p>所涉 7 条均为中文古籍与中文书目，按关键词即可在公开网页复核。各条疑点与通行出处存在出入，可能涉及版本、排印或引注习惯差异，建议作者与编辑部核对；本页不作学术定性。</p>
+          <dl class="kv">
+            <dt>刊物主管主办</dt><dd>国家民委主管、中央民族大学主办</dd>
+            <dt>等级依据</dt><dd>国家民委 2025 年 9 月公告：入选 CSSCI（2025—2026）扩展版来源期刊、AMI 综合评价入库期刊</dd>
+            <dt>涉及条目</dt><dd>A1—A7（见下节）</dd>
+          </dl>
+        </div>
+        <div class="dossier-foot"><a href="#items">展开 A1—A7 对照 →</a><a href="#statement">A 篇善意措辞</a></div>
+      </article>
+
+      <article class="dossier" id="case-c">
+        <div class="dossier-top"></div>
+        <div class="dossier-body">
+          <div class="dossier-meta">
+            <span class="code">档案 C</span>
+            <span class="journal plain">省级专业期刊 · 未入选 CSSCI / 北大核心</span>
+            <span class="flag">疑似生成式写作特征 · 5 组提请核对</span>
+          </div>
+          <h3>《吐鲁番出土叙利亚语、粟特语、回鹘语医药文献概述》</h3>
+          <p class="cite">《吐鲁番学研究》2026 年第 4 期，第 137—151 页 · DOI: <a href="https://doi.org/10.14087/j.cnki.65-1268/k.2026.04.010" target="_blank" rel="noopener">10.14087/j.cnki.65-1268/k.2026.04.010 ↗</a> · <a href="https://oa.cqvip.com/journal/89371X" target="_blank" rel="noopener">期刊信息 ↗</a></p>
+          <p>该文摘要、正文出现若干疑似写作提纲与合规自述的表述，并伴随上下表述不一致、分项合计与总数不符、著录要素与通行书目不合等线索。上述仅为文本层面的核对提醒，是否系模型辅助、排印疏漏或版本差异，需由作者与编辑部说明。</p>
+          <dl class="kv">
+            <dt>刊物主管主办</dt><dd>新疆吐鲁番学研究院主管主办，季刊，知网、维普收录</dd>
+            <dt>等级依据</dt><dd>公开期刊数据库标为省级期刊；未见 CSSCI 或北大核心收录记录</dd>
+            <dt>涉及条目</dt><dd>C1—C5（见下节）</dd>
+          </dl>
+        </div>
+        <div class="dossier-foot"><a href="#items">展开 C1—C5 对照 →</a><a href="case-medicine.html">C 篇独立页</a><a href="#statement">C 篇善意措辞</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="items" class="reveal">
+    <div class="sec-head"><span class="sec-no">02 / LINE BY LINE</span><h2>逐条对照与核对提醒</h2>
+      <p>点击标题展开原文对照；每条均列出 Ctrl+F 检索词与公开原始网址，便于逐字复核。</p></div>
+
+    <div class="toolbar">
+      <div class="chips" id="chips">
+        <button class="chip on" data-filter="all" type="button">全部 12 条</button>
+        <button class="chip" data-filter="citation" type="button">引注与出处核对 7 条</button>
+        <button class="chip" data-filter="ai" type="button">疑似生成特征与内部一致 5 条</button>
+      </div>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" placeholder="检索标题、原句或关键词…" aria-label="检索条目"></label>
+      <button class="chip" id="toggleAll" type="button">全部展开</button>
+    </div>
+
+    <div class="entries" id="entries">
+
+      <!-- A1 -->
+      <details class="entry" data-cat="citation" id="A1">
+        <summary><span class="eid">A1</span><span class="etitle">《山海经》"司天之九部及帝之囿时"的职司归属，疑与神陆吾一条相混</span><span class="eloc">A 篇第 71 页 · 脚注①</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="ebody">
+          <div class="cols">
+            <div class="col claim"><div class="lbl">论文表述</div><div class="quote">"据《山海经》载，西王母'司天之九部及帝之囿时'，①是昆仑神话中与观象授时最直接关联的神祇。"脚注①："郝懿行笺疏：《山海经笺疏》，第 72—75 页。"</div></div>
+            <div class="col ref"><div class="lbl">通行原文</div><div class="quote">《山海经·西次三经》："西南四百里，曰昆仑之丘，是实惟帝之下都，<b>神陆吾司之</b>……是神也，<b>司天之九部及帝之囿时</b>。"郭璞注："即肩吾也。"<br><br>西王母另条："又西三百五十里，曰玉山，是西王母所居也……<b>是司天之厉及五残</b>。"</div></div>
+          </div>
+          <div class="note"><b>提请核对：</b>按通行文本，"司天之九部及帝之囿时"系昆仑山神陆吾的职司，西王母职司为"司天之厉及五残"。又该文脚注③引《山海经笺疏》第 45—48 页讲昆仑陆吾条，脚注①却指第 72—75 页，两处页码似可再核。是否另有版本依据，建议作者说明。</div>
+          <div class="efoot"><span class="keys">Ctrl+F：<code>司天之九部</code><code>神陆吾</code><code>司天之厉及五残</code></span>
+            <span class="srclinks"><a href="https://zh.wikisource.org/wiki/山海經/西山經" target="_blank" rel="noopener">维基文库原文 ↗</a><a href="https://shanhaijing.5000yan.com/xishan/3/" target="_blank" rel="noopener">西次三经对照 ↗</a></span>
+            <a class="evidence-link" href="evidence/A02_shanhaijing_luwu.txt">摘录 A02.txt</a></div>
+        </div>
+      </details>
+
+      <!-- A2 -->
+      <details class="entry" data-cat="citation" id="A2">
+        <summary><span class="eid">A2</span><span class="etitle">所引《续通志》"山川略"一篇名，未见该书二十略目录</span><span class="eloc">A 篇第 73 页 · 脚注⑦</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="ebody">
+          <div class="cols">
+            <div class="col claim"><div class="lbl">论文脚注⑦</div><div class="quote">"清代对昆仑山脉的地理勘察，见嵇璜等纂：《续通志》卷 150'<b>山川略</b>'，《文渊阁四库全书》本。"</div></div>
+            <div class="col ref"><div class="lbl">《钦定续通志》二十略目录</div><div class="quote">氏族、六书、七音、天文、<b>地理</b>、都邑、礼、谥法、器服、乐、职官、选举、刑法、食货、艺文、校雠、图谱、金石、灾祥、昆虫草木。</div></div>
+          </div>
+          <div class="note"><b>提请核对：</b>通行目录中未见"山川略"这一篇名，相近篇名为"地理略"。此条仅就篇名提出核对建议，不涉及卷次内容本身。</div>
+          <div class="efoot"><span class="keys">Ctrl+F：<code>山川略</code><code>地理略</code><code>二十略</code></span>
+            <span class="srclinks"><a href="https://www.qingquanbook.com/Product/Detail/18746" target="_blank" rel="noopener">书目与二十略目录 ↗</a><a href="https://zh.wikisource.org/wiki/欽定續通志_(四庫全書本)/卷150" target="_blank" rel="noopener">维基文库卷 150 ↗</a></span>
+            <a class="evidence-link" href="evidence/A05_xutongzhi_juan150.txt">摘录 A05.txt</a></div>
+        </div>
+      </details>
+
+      <!-- A3 -->
+      <details class="entry" data-cat="citation" id="A3">
+        <summary><span class="eid">A3</span><span class="etitle">"昆仑者，天象之大也"的归属，疑为宋代注语而非《太玄经》原文</span><span class="eloc">A 篇第 70 页 · 脚注③</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="ebody">
+          <div class="cols">
+            <div class="col claim"><div class="lbl">论文表述与脚注③</div><div class="quote">"《太玄经》言'昆仑者，天象之大也'"；脚注仅列"扬雄著《太玄经》，参见《扬雄集校注》，中华书局 2013 年版，第 342 页"。</div></div>
+            <div class="col ref"><div class="lbl">青海日报、新疆日报相关专文</div><div class="quote">扬雄《太玄经》原文："<b>昆仑磅礴，幽</b>"；晋范望注："昆，浑也；仑，沦也。天之象也"；北宋<b>司马光《集注太玄经》</b>："<b>昆仑者，天象之大也</b>"。</div></div>
+          </div>
+          <div class="note"><b>提请核对：</b>按上述公开专文，该句出自北宋司马光注，而非扬雄原文；脚注未列司马光《集注太玄经》。如系引述注家之说，建议补列出处并调整行文归属。</div>
+          <div class="efoot"><span class="keys">Ctrl+F：<code>昆仑者，天象之大也</code><code>司马光</code><code>昆仑磅礴</code></span>
+            <span class="srclinks"><a href="http://www.haixixww.cn/system/2026/06/05/030565632.shtml" target="_blank" rel="noopener">青海日报 ↗</a><a href="https://xjrb.ts.cn/xjrb/20251024/249256.html" target="_blank" rel="noopener">新疆日报 ↗</a></span>
+            <a class="evidence-link" href="evidence/A03_taixuan_simaguang.txt">摘录 A03.txt</a></div>
+        </div>
+      </details>
+
+      <!-- A4 -->
+      <details class="entry" data-cat="citation" id="A4">
+        <summary><span class="eid">A4</span><span class="etitle">《尚书·召诰》郊祭的朝代与地点表述，似与原文不合</span><span class="eloc">A 篇第 72 页 · 脚注④</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="ebody">
+          <div class="cols">
+            <div class="col claim"><div class="lbl">论文表述</div><div class="quote">"进入夏商王朝时期……《尚书·召诰》记载<b>商代郊祭于昆仑式郊坛祭天</b>，④"</div></div>
+            <div class="col ref"><div class="lbl">《尚书·周书·召诰》原文</div><div class="quote">"成王在丰，欲宅洛邑，使召公先相宅，作《召诰》……若翼日乙卯，周公朝至于洛，则达观于新邑营。<b>越三日丁巳，用牲于郊，牛二</b>。越翼日戊午，乃社于新邑，牛一、羊一、豕一。"</div></div>
+          </div>
+          <div class="note"><b>提请核对：</b>通行本《召诰》记西周初年营建洛邑之事，文中未见"商代"与"昆仑式郊坛"字样；脚注另引《礼记·祭法》"燔柴于泰坛"属另一部书。两处表述建议分别核对、分列。</div>
+          <div class="efoot"><span class="keys">Ctrl+F：<code>用牲于郊</code><code>召诰</code><code>昆仑式郊坛</code></span>
+            <span class="srclinks"><a href="https://zh.wikisource.org/wiki/尚書/召誥" target="_blank" rel="noopener">维基文库原文 ↗</a><a href="https://www.cngwzj.com/gushi/XianQin/93085" target="_blank" rel="noopener">古诗文网对照 ↗</a><a href="https://shangshu.5000yan.com/19316.html" target="_blank" rel="noopener">五千言对照 ↗</a></span>
+            <a class="evidence-link" href="evidence/A01_shangshu_zhaogao.txt">摘录 A01.txt</a></div>
+        </div>
+      </details>
+
+      <!-- A5 -->
+      <details class="entry" data-cat="citation" id="A5">
+        <summary><span class="eid">A5</span><span class="etitle">《汉书·西域传》于阗去长安里数与通行文本相差 770 里</span><span class="eloc">A 篇第 67 页 · 脚注④</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="ebody">
+          <div class="cols">
+            <div class="col claim"><div class="lbl">论文脚注④</div><div class="quote">"班固记载于阗'南与婼羌接，北与姑墨接，<b>东去长安八千九百里</b>'"</div></div>
+            <div class="col ref"><div class="lbl">《汉书·卷九十六上·西域传》</div><div class="quote">"于阗国，王治西城，<b>去长安九千六百七十里</b>……东北至都护治所三千九百四十七里，南与婼羌接，北与姑墨接。"<br>《文献通考》卷三百三十七作"去长安九千七百里"。</div></div>
+          </div>
+          <div class="note"><b>提请核对：</b>《汉书》通行文本作"九千六百七十里"，且无"东"字；与论文所引"东去长安八千九百里"存在数字与方向词出入，疑为抄录或版本差异，建议复核中华书局点校本相应页码。</div>
+          <div class="efoot"><span class="keys">Ctrl+F：<code>九千六百七十里</code><code>八千九百里</code><code>于阗国</code></span>
+            <span class="srclinks"><a href="https://zh.wikisource.org/wiki/漢書/卷096上" target="_blank" rel="noopener">维基文库卷 96 上 ↗</a><a href="https://ctext.org/wiki.pl?if=gb&chapter=13045&remap=gb" target="_blank" rel="noopener">中国哲学书电子化计划 ↗</a></span>
+            <a class="evidence-link" href="evidence/A04_hanshu_yutian.txt">摘录 A04.txt</a></div>
+        </div>
+      </details>
+
+      <!-- A6 -->
+      <details class="entry" data-cat="citation" id="A6">
+        <summary><span class="eid">A6</span><span class="etitle">贾湖遗址 1999 年发掘报告的书名与合作者姓名，疑有出入</span><span class="eloc">A 篇第 69 页 · 脚注②</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="ebody">
+          <div class="cols">
+            <div class="col claim"><div class="lbl">论文脚注②</div><div class="quote">"张居中、<b>王昌燧</b>主编：《<b>贾湖遗址研究</b>》，科学出版社 1999 年版，第 123—145 页。"</div></div>
+            <div class="col ref"><div class="lbl">中国科大历史系张居中主页、漯河市文旅局</div><div class="quote">"河南省文物考古研究所，张居中等编著，《<b>舞阳贾湖</b>》……科学出版社，1999 年 2 月出版。"<br>"邱平、<b>王昌遂</b>、张居中，贾湖遗址出土古陶产地的初步研究，东南文化，2000 年 11 期。"</div></div>
+          </div>
+          <div class="note"><b>提请核对：</b>公开资料中 1999 年科学出版社的正式发掘报告题为《舞阳贾湖》，编著者为河南省文物考古研究所、张居中等；合作者姓名作"王昌遂"。书名、姓名与所注页码建议一并复核，亦不排除另有所指的可能。</div>
+          <div class="efoot"><span class="keys">Ctrl+F：<code>舞阳贾湖</code><code>王昌遂</code><code>1999年2月</code></span>
+            <span class="srclinks"><a href="https://hsta.ustc.edu.cn/2010/1008/c34426a21837/page.htm" target="_blank" rel="noopener">中国科大张居中主页 ↗</a><a href="https://luohelvyou.luohe.gov.cn/ggfw/wlzy/content_393025" target="_blank" rel="noopener">漯河市文旅局 ↗</a></span>
+            <a class="evidence-link" href="evidence/A06_jiahu_report.txt">摘录 A06.txt</a></div>
+        </div>
+      </details>
+
+      <!-- A7 -->
+      <details class="entry" data-cat="citation" id="A7">
+        <summary><span class="eid">A7</span><span class="etitle">才让太苯教著作的书名、合著者与出版社，与公开书目存在出入</span><span class="eloc">A 篇第 74 页 · 脚注⑤</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="ebody">
+          <div class="cols">
+            <div class="col claim"><div class="lbl">论文脚注⑤</div><div class="quote">"才让太：《<b>苯教史</b>》，<b>中国社会科学出版社</b> 2012 年版，第 45—68 页。"</div></div>
+            <div class="col ref"><div class="lbl">中国藏学网、中国藏学研究中心</div><div class="quote">"《<b>苯教史纲要</b>》（与<b>顿珠拉杰</b>合著），<b>中国藏学出版社</b>，2012 年出版，北京。"ISBN 9787802535596。<br>中国藏学研究中心文章注释："才让太、顿珠拉杰：《苯教史纲要》[M]，中国藏学出版社，2012 年，第 50 页。"</div></div>
+          </div>
+          <div class="note"><b>提请核对：</b>公开书目中书名为《苯教史纲要》，系才让太、顿珠拉杰合著，由中国藏学出版社出版。与论文脚注三项著录要素存在差异，建议作者核对所据版本或更正著录。</div>
+          <div class="efoot"><span class="keys">Ctrl+F：<code>苯教史纲要</code><code>顿珠拉杰</code><code>中国藏学出版社</code></span>
+            <span class="srclinks"><a href="https://www.tibetcul.com/people/contemporary/academia/44839.html" target="_blank" rel="noopener">中国藏学网 ↗</a><a href="http://www.tibetology.ac.cn/2018-05/02/content_41700272.htm" target="_blank" rel="noopener">中国藏学研究中心 ↗</a></span>
+            <a class="evidence-link" href="evidence/A07_bonpo_history.txt">摘录 A07.txt</a></div>
+        </div>
+      </details>
+
+      <!-- C1 -->
+      <details class="entry" data-cat="ai" id="C1">
+        <summary><span class="eid">C1</span><span class="etitle">摘要与正文两处出现写作框架与"遵循 C 刊规范"自述，疑似提纲文字残留</span><span class="eloc">C 篇第 137 页摘要、第 140 页</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="ebody">
+          <div class="cols">
+            <div class="col claim"><div class="lbl">论文原句</div><div class="quote">摘要末句："全文严格依托原始写本、正式刊布成果与权威学术论著，标注可追溯出处，<b>遵循中文社科C刊学术规范</b>。"<br><br>第 140 页"3.行文框架"："<b>本文共设七大板块</b>……每部分包含写本出土与典藏、物理形制、文本内容、医学源流、核心研究成果<b>五大维度</b>……全文所有引文、数据、馆藏编号、学者观点均标注原始出处，<b>严格恪守C刊学术规范，做到史料可查、论点有据</b>。"</div></div>
+            <div class="col ref"><div class="lbl">提醒说明</div><div class="quote">正式刊发论文通常在摘要概述研究内容，较少在正文向读者交代"共设七大板块、每部分五大维度"，亦较少在两处反复自我保证"遵循 C 刊规范"。这类表述与写作提纲或生成式辅助写作的常见输出形态相似，故仅作疑似线索提出，供作者与编辑部判断是否属排印或编辑环节残留。</div></div>
+          </div>
+          <div class="note"><b>提请核对：</b>该文下文同时存在 C2—C5 所列若干与通行资料不合的条目，与上述"史料可查、论点有据"的自述形成落差。本页不推断是否使用模型、更不推断主观动机，仅建议核对并说明。</div>
+          <div class="efoot"><span class="keys">Ctrl+F：<code>遵循中文社科C刊学术规范</code><code>本文共设七大板块</code><code>五大维度</code></span>
+            <span class="srclinks"><a href="https://doi.org/10.14087/j.cnki.65-1268/k.2026.04.010" target="_blank" rel="noopener">刊物与 DOI ↗</a></span>
+            <a class="evidence-link" href="evidence/C01_text_generation_clues.txt">摘录 C01.txt</a></div>
+        </div>
+      </details>
+
+      <!-- C2 -->
+      <details class="entry" data-cat="ai" id="C2">
+        <summary><span class="eid">C2</span><span class="etitle">摘要与正文对古希腊医学元素的判断不一致；东西传播方向命名疑有笔误</span><span class="eloc">C 篇第 137、144、149 页</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="ebody">
+          <div class="cols">
+            <div class="col claim"><div class="lbl">论文原句</div><div class="quote">第 137 页摘要："粟特语医药文献<b>兼具希腊、印度、中原医学三重特征</b>"<br>第 144 页正文："该残篇<b>未发现明显古希腊医学元素</b>"<br>第 149 页："1.古希腊-罗马医学：<b>陆路西传主线</b>。希腊本土→叙利亚→两河流域→西域粟特地区→吐鲁番"；同页下文："延长了希腊医学的<b>东传链条</b>"；"3.中原传统医学：<b>陆路东传主线</b>。中原→河西走廊→敦煌→高昌→吐鲁番"</div></div>
+            <div class="col ref"><div class="lbl">提请留意</div><div class="quote">同一篇对同一对象，一处列为三重特征之一，一处称未发现相关元素；按地理走向，地中海至吐鲁番为向东，河西走廊至吐鲁番为向西，与两处"西传""东传"的命名方向相反，且同页对希腊医学路线先后使用"西传"与"东传"两种说法。</div></div>
+          </div>
+          <div class="note"><b>提请核对：</b>可能涉及摘要概括口径与个案残篇结论之间的区分，也可能属方向词排印笔误。建议作者核对并酌情统一表述。</div>
+          <div class="efoot"><span class="keys">Ctrl+F：<code>三重特征</code><code>未发现明显古希腊医学元素</code><code>陆路西传主线</code><code>陆路东传主线</code></span>
+            <span class="srclinks"><a href="https://doi.org/10.14087/j.cnki.65-1268/k.2026.04.010" target="_blank" rel="noopener">刊物与 DOI ↗</a></span>
+            <a class="evidence-link" href="evidence/C05_abstract_body_conflict.txt">摘录 C05.txt</a></div>
+        </div>
+      </details>
+
+      <!-- C3 -->
+      <details class="entry" data-cat="ai" id="C3">
+        <summary><span class="eid">C3</span><span class="etitle">王丹、杨富学论文的著录要素，与《敦煌研究》原刊信息存在多项出入</span><span class="eloc">C 篇第 140 页 · 脚注②</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="ebody">
+          <div class="cols">
+            <div class="col claim"><div class="lbl">论文脚注②</div><div class="quote">"杨富学、王丹《回鹘医学与东西方医学关系考》，《<b>敦煌学辑刊</b>》<b>2022 年第 2 期</b>，第 <b>112~121</b> 页。"</div></div>
+            <div class="col ref"><div class="lbl">原刊首页信息</div><div class="quote">王丹、杨富学《回鹘医学与东西方医学关系考》，载《<b>敦煌研究</b>》<b>2016 年第 4 期</b>（总第 158 期），第 <b>119—125</b> 页，文章编号 1000—4106(2016)04—0119—07。</div></div>
+          </div>
+          <div class="note"><b>提请核对：</b>论文题名与作者均可在公开数据库中查到，但刊名、年份、期号、页码及作者排序五项与原刊首页不一致，建议按原刊重新核对脚注；也不排除另有一篇同名文章的极小可能。</div>
+          <div class="efoot"><span class="keys">Ctrl+F：<code>2016年第4期</code><code>王丹 杨富学</code><code>1000—4106</code></span>
+            <span class="srclinks"><a href="https://max.book118.com/html/2017/0730/125308414.shtm" target="_blank" rel="noopener">原刊首页 ↗</a><a href="https://med.wanfangdata.com.cn/Paper/Detail?id=PeriodicalPaper_ygwzs201802002" target="_blank" rel="noopener">万方引证页 ↗</a></span>
+            <a class="evidence-link" href="evidence/C02_wangdan_yangfuxue_citation.txt">摘录 C02.txt</a></div>
+        </div>
+      </details>
+
+      <!-- C4 -->
+      <details class="entry" data-cat="ai" id="C4">
+        <summary><span class="eid">C4</span><span class="etitle">65 件写本的分项合计为 63 件，且另有一处书目信息疑由两书拼合</span><span class="eloc">C 篇第 145、147 页</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="ebody">
+          <div class="cols">
+            <div class="col claim"><div class="lbl">论文表述与脚注⑨</div><div class="quote">第 147 页：Knüppel（2013）整理德国收藏的 <b>65 件</b>回鹘语医学写本，13 件出自《成就薮》、9 件出自《八支心要集》、5 件出自《瑜伽百论》、4 件出自《金最上王经》，剩余 32 件来源不明。<br><br>第 145 页脚注⑨："Jens Wilkens, Die drei Körper des Buddha: Der Trilokanāthasūtra, <b>Berlin: Akademie, 2000</b>, p.330。"</div></div>
+            <div class="col ref"><div class="lbl">开放获取论文与出版社书目</div><div class="quote">Károly 2024 转述 Knüppel："Thirteen texts are from Ravigupta's Siddhasāra, nine from Vāgbhaṭa's Aṣṭāṅgahṛdayasaṃhitā, five from Pandita Vararuci's Yogaśataka, four from the Suvarṇabhāsottamasūtra, <b>two from the Padmacintāmaṇidhāraṇīsūtra</b>, and 32 are of unknown origin."<br><br>Wilkens 2000 年为 <i>Alttürkische Handschriften, VIII</i>（Stuttgart: Steiner）；<i>Die drei Körper des Buddha</i> 则为 <b>2001 年 Brepols</b> 出版（BTT 21）。</div></div>
+          </div>
+          <div class="note"><b>提请核对：</b>13+9+5+4+32=63，与"65 件"相差 2 件，疑漏抄"2 件出自《莲华心陀罗尼经》"；《金光明最胜王经》属佛经，归入"印度阿输吠陀核心医典"亦建议再核。脚注⑨的书名、年份与出版社则分属 Wilkens 两部不同著作，建议按 Brepols 书目核对。</div>
+          <div class="efoot"><span class="keys">Ctrl+F：<code>65 medical texts</code><code>two from the Padmacintāmaṇidhāraṇīsūtra</code><code>Publication Year: 2001</code></span>
+            <span class="srclinks"><a href="https://journals.uu.se/orientaliasuecana/article/view/525" target="_blank" rel="noopener">开放获取原文 ↗</a><a href="https://www.brepols.net/products/IS-9782503513140-1" target="_blank" rel="noopener">Brepols 书目 ↗</a><a href="https://www.zotero.org/groups/4861694/a_comprehensive_bibliography_on_syriac_studies/items/EN8IIK27" target="_blank" rel="noopener">林丽娟论文著录 ↗</a></span>
+            <a class="evidence-link" href="evidence/C03_65_texts_arithmetic.txt">摘录 C03.txt</a> <a class="evidence-link" href="evidence/C04_wilkens_bibliography.txt">摘录 C04.txt</a></div>
+        </div>
+      </details>
+
+      <!-- C5 -->
+      <details class="entry" data-cat="ai" id="C5">
+        <summary><span class="eid">C5</span><span class="etitle">外文段多处把保留语气写为确定结论，并伴随成片漏字</span><span class="eloc">C 篇第 139—147、150 页</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="ebody">
+          <div class="cols">
+            <div class="col claim"><div class="lbl">论文表述摘句</div><div class="quote">"将叙利亚语药方与盖伦《单方药力论》、希波克拉底《流行病论》等希腊原典逐句对勘""证明其译介链条……"；"证实该方源自印度医学"；"Bo Bi（毕波）"；"学者üller""成为后续所有研究的基。""东方教会徒""Siddhāra"。</div></div>
+            <div class="col ref"><div class="lbl">参考资料对应表述</div><div class="quote">林丽娟原文用"疑为""或许可被归因于""难以……做更准确的推测"，且未提《流行病论》；Sims-Williams 2011 英文摘要列一部《诗篇》与一部药学手册，用 similar；Bi Bo 2021 用 suggest，作者字段为 BI BO；Maróth 1984 所涉为五则药方；Károly 2024 多处用 "cannot be determined with certainty""tentatively argue""As a working hypothesis"。</div></div>
+          </div>
+          <div class="note"><b>提请核对：</b>保留语气与确定语气之间的转换、药方数目与作者姓名的出入，建议对照 C06 摘录中的英文原句逐条复核；漏字与标点则疑为排印校对环节疏漏。各原始网址见 C06 摘录与本页「原始来源」。</div>
+          <div class="efoot"><span class="keys">Ctrl+F：<code>劳丹脂</code><code>疑为</code><code>two Early New Persian manuscripts</code><code>suggest the text is closely linked</code><code>üller</code></span>
+            <span class="srclinks"><a href="https://www.daowen.com/book/content/235664125/9951740.html" target="_blank" rel="noopener">林丽娟文中译本 ↗</a><a href="https://doi.org/10.1017/S0041977X11000346" target="_blank" rel="noopener">Sims-Williams 2011 ↗</a><a href="https://doi.org/10.1017/S1356186320000747" target="_blank" rel="noopener">Bi Bo 2021 ↗</a><a href="https://akjournals.com/downloadpdf/journals/062/74/4/article-p583.pdf" target="_blank" rel="noopener">Dickens 2021 PDF ↗</a><a href="https://research.manchester.ac.uk/en/publications/syriac-medicine" target="_blank" rel="noopener">曼彻斯特大学页面 ↗</a></span>
+            <a class="evidence-link" href="evidence/C06_foreign_sources_comparison.txt">摘录 C06.txt</a> <a class="evidence-link" href="evidence/C05_abstract_body_conflict.txt">摘录 C05.txt</a></div>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <section id="registry" class="reveal">
+    <div class="sec-head"><span class="sec-no">03 / SOURCES</span><h2>原始来源总表</h2>
+      <p>以下均为公开可访问网址；每条核对提醒均可在对应来源中逐字复核。</p></div>
+    <div class="registry">
+      <div class="reg-group"><h4>刊物与等级依据</h4><ul class="reg">
+        <li><span class="sid">S01</span><a href="https://www.neac.gov.cn/seac/xwzx/202509/1182887.shtml" target="_blank" rel="noopener">国家民委：《中华民族共同体研究》入选 CSSCI（2025—2026）扩展版来源期刊</a></li>
+        <li><span class="sid">S02</span><a href="https://mzgt.cbpt.cnki.net/WKA/WebPublication/index.aspx" target="_blank" rel="noopener">《中华民族共同体研究》2026 年第 4 期目录（含 A 篇）</a></li>
+        <li><span class="sid">S03</span><a href="https://doi.org/10.14087/j.cnki.65-1268/k.2026.04.010" target="_blank" rel="noopener">《吐鲁番学研究》2026 年第 4 期 C 篇 DOI 页面</a></li>
+        <li><span class="sid">S04</span><a href="https://oa.cqvip.com/journal/89371X" target="_blank" rel="noopener">维普《吐鲁番学研究》期刊概览（主办单位、刊号、收录）</a></li>
+        <li><span class="sid">S05</span><a href="https://tlfxyj.zazhi.com.cn/" target="_blank" rel="noopener">《吐鲁番学研究》期刊信息页</a></li>
+      </ul></div>
+      <div class="reg-group"><h4>档案 A · 典籍与书目</h4><ul class="reg">
+        <li><span class="sid">S06</span><a href="https://zh.wikisource.org/wiki/山海經/西山經" target="_blank" rel="noopener">维基文库《山海经·西山经》</a></li>
+        <li><span class="sid">S07</span><a href="https://shanhaijing.5000yan.com/xishan/3/" target="_blank" rel="noopener">五千言《西次三经》对照</a></li>
+        <li><span class="sid">S08</span><a href="https://www.qingquanbook.com/Product/Detail/18746" target="_blank" rel="noopener">《钦定续通志》书目与二十略目录</a></li>
+        <li><span class="sid">S09</span><a href="https://zh.wikisource.org/wiki/欽定續通志_(四庫全書本)/卷150" target="_blank" rel="noopener">维基文库《钦定续通志》卷 150</a></li>
+        <li><span class="sid">S10</span><a href="http://www.haixixww.cn/system/2026/06/05/030565632.shtml" target="_blank" rel="noopener">青海日报《昆仑：中华文明的文化象征与精神高峰》</a></li>
+        <li><span class="sid">S11</span><a href="https://xjrb.ts.cn/xjrb/20251024/249256.html" target="_blank" rel="noopener">新疆日报《"昆仑"：中华文明起源时代的关键词》</a></li>
+        <li><span class="sid">S12</span><a href="https://zh.wikisource.org/wiki/尚書/召誥" target="_blank" rel="noopener">维基文库《尚书·召诰》</a></li>
+        <li><span class="sid">S13</span><a href="https://www.cngwzj.com/gushi/XianQin/93085" target="_blank" rel="noopener">古诗文网《尚书·周书·召诰》</a></li>
+        <li><span class="sid">S14</span><a href="https://shangshu.5000yan.com/19316.html" target="_blank" rel="noopener">五千言《召诰》对照</a></li>
+        <li><span class="sid">S15</span><a href="https://zh.wikisource.org/wiki/漢書/卷096上" target="_blank" rel="noopener">维基文库《汉书·卷九十六上·西域传》</a></li>
+        <li><span class="sid">S16</span><a href="https://ctext.org/wiki.pl?if=gb&chapter=13045&remap=gb" target="_blank" rel="noopener">中国哲学书电子化计划《文献通考·卷三百三十七》</a></li>
+        <li><span class="sid">S17</span><a href="https://hsta.ustc.edu.cn/2010/1008/c34426a21837/page.htm" target="_blank" rel="noopener">中国科大历史系张居中主页</a></li>
+        <li><span class="sid">S18</span><a href="https://luohelvyou.luohe.gov.cn/ggfw/wlzy/content_393025" target="_blank" rel="noopener">漯河市文旅局《贾湖遗址介绍》</a></li>
+        <li><span class="sid">S19</span><a href="https://www.tibetcul.com/people/contemporary/academia/44839.html" target="_blank" rel="noopener">中国藏学网《才让太》著作目录</a></li>
+        <li><span class="sid">S20</span><a href="http://www.tibetology.ac.cn/2018-05/02/content_41700272.htm" target="_blank" rel="noopener">中国藏学研究中心《苯教及其三界宇宙观》</a></li>
+      </ul></div>
+      <div class="reg-group"><h4>档案 C · 期刊论文与书目</h4><ul class="reg">
+        <li><span class="sid">S21</span><a href="https://max.book118.com/html/2017/0730/125308414.shtm" target="_blank" rel="noopener">王丹、杨富学论文原刊首页（《敦煌研究》2016 年第 4 期）</a></li>
+        <li><span class="sid">S22</span><a href="https://med.wanfangdata.com.cn/Paper/Detail?id=PeriodicalPaper_ygwzs201802002" target="_blank" rel="noopener">万方数据相关引证页</a></li>
+        <li><span class="sid">S23</span><a href="https://journals.uu.se/orientaliasuecana/article/view/525" target="_blank" rel="noopener">Károly 2024, Orientalia Suecana（开放获取，含 65 件分项原文）</a></li>
+        <li><span class="sid">S24</span><a href="https://www.brepols.net/products/IS-9782503513140-1" target="_blank" rel="noopener">Brepols：Wilkens, Die drei Körper des Buddha（2001）书目</a></li>
+        <li><span class="sid">S25</span><a href="https://www.zotero.org/groups/4861694/a_comprehensive_bibliography_on_syriac_studies/items/EN8IIK27" target="_blank" rel="noopener">林丽娟 2020 论文著录（页码信息）</a></li>
+        <li><span class="sid">S26</span><a href="https://www.daowen.com/book/content/235664125/9951740.html" target="_blank" rel="noopener">林丽娟论文中文译本（含"疑为""难以推测"原句）</a></li>
+        <li><span class="sid">S27</span><a href="https://doi.org/10.1017/S0041977X11000346" target="_blank" rel="noopener">Sims-Williams 2011, Bulletin of SOAS（英文摘要）</a></li>
+        <li><span class="sid">S28</span><a href="https://doi.org/10.1017/S1356186320000747" target="_blank" rel="noopener">Bi Bo 2021, Journal of the Royal Asiatic Society（英文摘要）</a></li>
+        <li><span class="sid">S29</span><a href="https://akjournals.com/downloadpdf/journals/062/74/4/article-p583.pdf" target="_blank" rel="noopener">Mark Dickens 2021 论文 PDF（转述 Maróth 1984）</a></li>
+        <li><span class="sid">S30</span><a href="https://research.manchester.ac.uk/en/publications/syriac-medicine" target="_blank" rel="noopener">曼彻斯特大学研究页面（Kessel 2019 相关）</a></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="statement" class="reveal">
+    <div class="sec-head"><span class="sec-no">04 / WORDING</span><h2>善意提醒措辞</h2>
+      <p>如需向作者或编辑部反馈，建议采用下列温和、可核对、留有余地的表述。</p></div>
+    <div class="statements">
+      <div class="stmt">
+        <h4><span class="code">档案 A</span> 建议措辞</h4>
+        <p class="stmt-text" id="stmt-a">牛汝极教授发表于《中华民族共同体研究》2026 年第 4 期的《观象授时与天道秩序——昆仑文化的形成演变与文明建构》一文，有若干处引注与通行出处似存在出入，谨提请作者与编辑部核对。例如：《山海经·西次三经》"司天之九部及帝之囿时"按通行文本为神陆吾职司，文中系于西王母名下；《尚书·召诰》所记西周营洛邑郊祭，文中表述为"商代郊祭于昆仑式郊坛祭天"；"昆仑者，天象之大也"按青海日报、新疆日报相关专文出自北宋司马光《集注太玄经》，文中径称《太玄经》原文；《汉书·西域传》于阗"去长安九千六百七十里"，文中引作"东去长安八千九百里"；所引《续通志》"山川略"一篇名未见该书二十略目录；所引《贾湖遗址研究》《苯教史》在书名、作者与出版社等要素上与通行书目略有差异。以上或涉版本、排印或引注习惯，谨附逐条原文与公开网址供复核，如蒙补充说明或刊发勘误，将不胜感激。</p>
+        <button class="copy" type="button" onclick="copyText(this,'stmt-a')">复制这段善意措辞</button>
+      </div>
+      <div class="stmt">
+        <h4><span class="code">档案 C</span> 建议措辞</h4>
+        <p class="stmt-text" id="stmt-c">牛汝极教授发表于《吐鲁番学研究》2026 年第 4 期的《吐鲁番出土叙利亚语、粟特语、回鹘语医药文献概述》一文，有若干文本细节疑待核对，谨善意提请作者与编辑部留意。例如：摘要末句与第 140 页正文出现"遵循中文社科C刊学术规范""本文共设七大板块……五大维度"等表述，疑似写作提纲或编辑过程文字残留；第 140 页脚注②所引王丹、杨富学《回鹘医学与东西方医学关系考》，与《敦煌研究》2016 年第 4 期原刊首页在刊名、年份、期号、页码与作者顺序上不一致；第 147 页称 65 件回鹘语医学写本，所列分项相加为 63 件；摘要与正文对古希腊医学元素的判断前后不同，传播方向命名亦互有出入；另有部分书目著录要素与出版社记录不合，以及若干疑似漏字。上述条目均附原文对照与公开网址，仅为核对提醒，不作任何性质判断，亦不推断写作过程；如系排印疏漏或另有版本依据，欢迎补充说明。</p>
+        <button class="copy" type="button" onclick="copyText(this,'stmt-c')">复制这段善意措辞</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="reveal">
+    <div class="sec-head"><span class="sec-no">05 / PRINCIPLES</span><h2>站点边界</h2>
+      <p>本档案为纯静态页面，不涉及账户、数据库或访客发布内容。</p></div>
+    <div class="policy">
+      <div class="pol"><div class="icon">静</div><h4>只读，不设互动入口</h4><p>无账号、无数据库、无评论区、无投稿入口、无点赞点踩。仓库仅开放 Pages 阅读功能，访客不能上传或修改任何内容。</p></div>
+      <div class="pol"><div class="icon">慎</div><h4>善意提醒，不作定性</h4><p>只陈列可逐字核对的表述对照与公开网址，语气限于"疑""似""建议核对"，不推断写作过程或主观动机；引用仅取核查必需的短句。</p></div>
+      <div class="pol"><div class="icon">更</div><h4>欢迎勘误与更新</h4><p>如作者、编辑部或读者提供版本依据、排印说明或更正信息，本页将据以修订或撤下相关条目。任何结论均应以原刊与作者正式说明为准。</p></div>
+    </div>
+  </section>
+
+  <section id="files" class="reveal">
+    <div class="sec-head"><span class="sec-no">06 / EXCERPTS</span><h2>证据摘录文件</h2>
+      <p>13 份纯文本，含论文原句、参考资料原文、Ctrl+F 检索词与在线网址，便于离线保存与逐字比对。</p></div>
+    <div class="filebox">
+      <ul>
+        <li><a href="evidence/A01_shangshu_zhaogao.txt">A01 尚书·召诰</a></li>
+        <li><a href="evidence/A02_shanhaijing_luwu.txt">A02 山海经·陆吾与西王母</a></li>
+        <li><a href="evidence/A03_taixuan_simaguang.txt">A03 太玄经与司马光注</a></li>
+        <li><a href="evidence/A04_hanshu_yutian.txt">A04 汉书·西域传于阗里数</a></li>
+        <li><a href="evidence/A05_xutongzhi_juan150.txt">A05 续通志无"山川略"</a></li>
+        <li><a href="evidence/A06_jiahu_report.txt">A06 舞阳贾湖著录</a></li>
+        <li><a href="evidence/A07_bonpo_history.txt">A07 苯教史纲要著录</a></li>
+        <li><a href="evidence/C01_text_generation_clues.txt">C01 疑似生成特征线索汇总</a></li>
+        <li><a href="evidence/C02_wangdan_yangfuxue_citation.txt">C02 王丹、杨富学论文著录对照</a></li>
+        <li><a href="evidence/C03_65_texts_arithmetic.txt">C03 65 件分项合计对照</a></li>
+        <li><a href="evidence/C04_wilkens_bibliography.txt">C04 Wilkens 书目对照</a></li>
+        <li><a href="evidence/C05_abstract_body_conflict.txt">C05 摘要正文与方向词对照</a></li>
+        <li><a href="evidence/C06_foreign_sources_comparison.txt">C06 外文段语气与出处对照</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-in">
+      <span>文科论文引注核对备忘 · 只读静态档案 · 善意提醒，不作定性</span>
+      <span>不转载论文全文，仅作核查所必需的适度短句引用并附公开出处</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var btn=document.getElementById('themeBtn');
+  try{var saved=localStorage.getItem('audit-theme');if(saved==='dark'){root.setAttribute('data-theme','dark');btn.textContent='◐ 浅色'}}catch(e){}
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark';
+    root.setAttribute('data-theme',dark?'light':'dark');
+    btn.textContent=dark?'◐ 深色':'◐ 浅色';
+    try{localStorage.setItem('audit-theme',dark?'light':'dark')}catch(e){}
+  });
+  var bar=document.getElementById('progress');
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  },{passive:true});
+  var chips=document.querySelectorAll('#chips .chip');
+  var entries=Array.prototype.slice.call(document.querySelectorAll('.entry'));
+  var q=document.getElementById('q');
+  function apply(){
+    var filter=document.querySelector('#chips .chip.on').getAttribute('data-filter');
+    var s=q.value.trim().toLowerCase();
+    entries.forEach(function(el){
+      var okCat=(filter==='all'||el.getAttribute('data-cat')===filter);
+      var okText=(!s||el.textContent.toLowerCase().indexOf(s)!==-1);
+      el.style.display=(okCat&&okText)?'':'none';
+    });
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.classList.remove('on')});c.classList.add('on');apply();})});
+  q.addEventListener('input',apply);
+  var toggle=document.getElementById('toggleAll');
+  toggle.addEventListener('click',function(){
+    var open=toggle.textContent==='全部展开';
+    entries.forEach(function(el){if(el.style.display!=='none')el.open=open});
+    toggle.textContent=open?'全部收起':'全部展开';
+  });
+  window.copyText=function(btn,id){
+    var t=document.getElementById(id).innerText;
+    function done(){var old=btn.textContent;btn.textContent='已复制 ✓';setTimeout(function(){btn.textContent=old},1800)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done)}
+    else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done()}catch(e){btn.textContent='请手动选中复制'}document.body.removeChild(ta)}
+  };
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})},{threshold:.08});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+    var navLinks=Array.prototype.slice.call(document.querySelectorAll('#topnav a'));
+    var secs=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+      navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-20% 0px -70% 0px'});
+    secs.forEach(function(s){so.observe(s)});
+  }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('show')})}
+})();
+</script>
+</body>
+</html>
