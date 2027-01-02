@@ -1,0 +1,14 @@
+【Ctrl+F 检索词】Bandura, A. (1977)｜Psychological Review, 1(4)｜139-161｜self-efficacy
+【核查对象】张秋、李雪平：《人工智能背景下青少年求助偏好的演变及其心理机制》，《心理技术与应用》2026年第12期（第14卷），第745—758页，DOI:10.16842/j.cnki.issn2095-5588.2026.12.004。
+
+【论文表述】第750页3.1.1节："自我效能感（self-efficacy）是Bandura（1977）提出的重要心理学概念，指个体对自身完成特定行为任务能力的信念。"
+【论文参考文献】"Bandura, A. (1977). Self-efficacy: Toward a unifying theory of behavioral change. Psychological Review, 1(4), 139-161."（注：PDF 提取文本中 efficacy 为连字形式，此处按印刷原意转写）
+
+【原始出处】A. Bandura, "Self-efficacy: Toward a unifying theory of behavioral change," Psychological Review, 1977, 84(2): 191-215, DOI: 10.1037/0033-295X.84.2.191。
+
+【提请核对】论文著录的卷（1）、期（4）与页码（139-161）似均与 Crossref 公开著录（第 84 卷第 2 期，第 191—215 页）对不上；作者、年份、篇名一致。或涉排印或引注习惯，建议作者与编辑部核对。
+
+【在线核验来源】
+论文 DOI：https://doi.org/10.16842/j.cnki.issn2095-5588.2026.12.004
+Bandura 1977 公开著录（Crossref，含卷期页）：https://api.crossref.org/works/10.1037/0033-295X.84.2.191
+原文 DOI：https://doi.org/10.1037/0033-295X.84.2.191

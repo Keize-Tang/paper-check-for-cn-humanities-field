@@ -1,0 +1,14 @@
+【Ctrl+F 检索词】Merikko, J., & Räsänen｜Journal of Contextual Behavioral Science, 43｜221-239
+【核查对象】张秋、李雪平：《人工智能背景下青少年求助偏好的演变及其心理机制》，《心理技术与应用》2026年第12期（第14卷），第745—758页，DOI:10.16842/j.cnki.issn2095-5588.2026.12.004。
+
+【论文参考文献】"Merikko, J., & Räsänen, P. (2025). Exploring the role of AI guidance in internet-based acceptance and commitment therapy: Links to human-computer trust and help-seeking barriers. Journal of Contextual Behavioral Science, 43, 221-239."
+【正文引用】第748页2.3节："此外，AI工具可能降低部分个体启动求助的心理障碍，使其更容易在问题早期获得支持（Merikko & Räsänen, 2025; Shi et al., 2025）。"
+
+【原始出处】经 Crossref 公开记录检索，同题同作者一文收录于 "HCI International 2025 – Late Breaking Papers"（Lecture Notes in Computer Science 会议论文集，Springer 出版），页码 221-239，DOI: 10.1007/978-3-032-13184-3_14。
+
+【提请核对】题名、作者与页码一致，但论文所写刊物（Journal of Contextual Behavioral Science 第 43 卷）与 Crossref 公开记录（Springer LNCS 会议论文集）似难对应，疑为刊物著录错位。建议核对出处。
+
+【在线核验来源】
+论文 DOI：https://doi.org/10.16842/j.cnki.issn2095-5588.2026.12.004
+该文 Crossref 著录（含收录载体与页码）：https://api.crossref.org/works/10.1007/978-3-032-13184-3_14
+原文 DOI：https://doi.org/10.1007/978-3-032-13184-3_14

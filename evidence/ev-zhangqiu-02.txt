@@ -1,0 +1,14 @@
+【Ctrl+F 检索词】Gulliver, A., Griffiths｜BMC Psychiatry, 10, 113｜(Gulliver et al., 2005)
+【核查对象】张秋、李雪平：《人工智能背景下青少年求助偏好的演变及其心理机制》，《心理技术与应用》2026年第12期（第14卷），第745—758页，DOI:10.16842/j.cnki.issn2095-5588.2026.12.004。
+
+【论文参考文献】"Gulliver, A., Griffiths, K. M., & Christensen, H. (2005). Perceived barriers and facilitators to mental health help-seeking in young people: A systematic review. BMC Psychiatry, 10, 113."
+【正文引用】第747页2.1节、第748页2.2节、第751页3.2.1节等处多次以"(Gulliver et al., 2005)"引用。
+
+【原始出处】A. Gulliver, K. M. Griffiths, H. Christensen, "Perceived barriers and facilitators to mental health help-seeking in young people: a systematic review," BMC Psychiatry, 2010, 10: 113, DOI: 10.1186/1471-244X-10-113。
+
+【提请核对】期刊名、卷号（10）与文章号（113）与公开记录一致，唯出版年份论文写 2005，Crossref 公开记录为 2010 年（BMC Psychiatry 第 10 卷即 2010 年卷）。建议核对年份。
+
+【在线核验来源】
+论文 DOI：https://doi.org/10.16842/j.cnki.issn2095-5588.2026.12.004
+Gulliver 等 2010 公开著录（Crossref）：https://api.crossref.org/works/10.1186/1471-244X-10-113
+原文 DOI：https://doi.org/10.1186/1471-244X-10-113

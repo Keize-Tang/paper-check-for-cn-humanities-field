@@ -1,0 +1,16 @@
+【Ctrl+F 检索词】Nicholas, J., Oliver, K.｜Australian e-Journal for the Advancement of Mental Health, 3(1)｜Rickwood, D., Deane, F. P.
+【核查对象】张秋、李雪平：《人工智能背景下青少年求助偏好的演变及其心理机制》，《心理技术与应用》2026年第12期（第14卷），第745—758页，DOI:10.16842/j.cnki.issn2095-5588.2026.12.004。
+
+【论文参考文献】"Nicholas, J., Oliver, K., Lee, K., & O'Brien, M. (2014). Help-seeking behaviour and the Internet: An investigation among Australian adolescents. Australian e-Journal for the Advancement of Mental Health, 3(1), 16-23."
+【正文引用】第750页3.1.1节、3.1.2节两处以"(Boucher et al., 2021; Nicholas et al., 2014; Pretorius et al., 2020)"等组合引用。
+
+【原始出处】Crossref 公开记录：同题文章发表于 Australian e-Journal for the Advancement of Mental Health, 2004, 3(1): 16-23, DOI: 10.5172/jamh.3.1.16。
+
+【内部旁证】论文自己的 Rickwood et al. (2005) 著录为同一刊物第 4 卷（4(3), 218-251）。若第 4 卷为 2005 年，则第 3 卷按年序应早于 2005，与 Crossref 的 2004 年记录一致，而与论文所写 2014 年似难相容。
+
+【提请核对】卷、期、页码与公开记录一致，唯出版年份论文写 2014，公开记录为 2004。建议核对年份。
+
+【在线核验来源】
+论文 DOI：https://doi.org/10.16842/j.cnki.issn2095-5588.2026.12.004
+Nicholas 等 2004 公开著录（Crossref）：https://api.crossref.org/works/10.5172/jamh.3.1.16
+原文 DOI：https://doi.org/10.5172/jamh.3.1.16
