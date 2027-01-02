@@ -1,0 +1,18 @@
+【Ctrl+F 检索词】61.5%｜1941—1947｜Top 10 Universities｜From 1940 to 1945
+【核查对象】刘超、袁青青：《"使学术同国家相关联"——民国大学科研实用化转向钩沉》，《教育研究》2026年第8期，第104—118页，DOI:10.27067/j.jyyj1002-5731.2026.08.011。
+
+【论文原句（第 115 页）】"1941—1947 年，该局拨付的大学研究经费占其总支出的61.5%。［79］"
+【论文参考文献[79]】"Gross D P，Sampat B N. America，jump-started：World War Ⅱ R&D and the takeoff of the U.S. innovation system[J]. American Economic Review，2023，113(12)：3323-3356."
+
+【参考资料原文（Gross & Sampat，NBER Working Paper 27375，2023年7月修订版，Appendix Table A.3）】
+"Table A.3: Top OSRD contractors, by contract obligations [reproduced from Gross and Sampat (2022c)]"
+"Top 10 Universities … Total $284.0 61.5%"
+"Notes: Table lists the top firms and universities with OSRD contracts by total obligations. Percentages measure each contractor's percent of total OSRD research spending."
+同文引言："From 1940 to 1945, OSRD engaged industrial and academic contractors in more than 2,200 R&D contracts at over $9 billion (2022 dollars)".
+
+【提请核对】论文所写 61.5% 似对应原始文献附录表中"前 10 所大学"（Top 10 Universities）合同额占 OSRD 研究总支出的比例，而非全部大学研究经费占该局总支出的比例；时段"1941—1947 年"与原始文献所叙 1940—1945 年亦似有出入。或涉概括口径与转述方式，建议核对后补充说明。
+
+【在线核验来源】
+NBER 工作论文全文 PDF（含附录 Table A.3）：https://www.nber.org/system/files/working_papers/w27375/w27375.pdf
+NBER 论文页（含 AER 2023 出版信息）：https://www.nber.org/papers/w27375
+本篇 DOI 页面：https://doi.org/10.27067/j.jyyj1002-5731.2026.08.011
