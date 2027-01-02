@@ -17,6 +17,10 @@ paper-dushanshan-2026.html  单篇论文查证详情页
 paper-zhangqiu-2026.html    单篇论文查证详情页
 paper-yinxuepeng-2026.html  单篇论文查证详情页
 paper-ningyunfeng-2026.html 单篇论文查证详情页
+paper-liuchao-2026.html     单篇论文查证详情页
+paper-jikeziqie-2026.html   单篇论文查证详情页
+paper-yangxianmin-2025.html 单篇论文查证详情页
+paper-xulqin-2025.html      单篇论文查证详情页
 assets/style.css            全站统一样式（改版只改这一处）
 assets/site.js              计数器、筛选、主题切换等公共脚本
 evidence/                   纯文本依据摘录（论文原句 + 原文 + 检索词 + 网址）
@@ -34,6 +38,10 @@ README.md                   本说明
 | 《人工智能背景下青少年求助偏好的演变及其心理机制》 | 《心理技术与应用》2026 年第 12 期；公开数据库检索似未见 CSSCI / 北大核心收录记录（[维普期刊检索](https://qikan.cqvip.com/)） | 4 组 |
 | 《"和合"文化视域下人民政协凝聚共识的内在逻辑和发展路径》 | 《广州社会主义学院学报》2026 年第 3 期；公开数据库检索似未见 CSSCI / 北大核心收录记录（[维普期刊检索](https://qikan.cqvip.com/)） | 2 组 |
 | 《技术赋能与文化重构：中医药创新传播的多维困境与破局路径》 | 《新媒体研究》2025 年第 20 期；公开数据库检索似未见 CSSCI / 北大核心收录记录（[维普期刊检索](https://qikan.cqvip.com/)） | 2 组 |
+| 《"使学术同国家相关联"——民国大学科研实用化转向钩沉》 | 《教育研究》2026 年第 8 期；**CSSCI 来源期刊、全国中文核心期刊、RCCSE 权威（A+）**（[杂志介绍](https://jyyj.cnaes.edu.cn/zzjs)） | 1 组 |
+| 《数智技术驱动城乡要素融合的内在机制、现实阻滞与纾解路径》 | 《中国农业文摘-农业工程》2026 年网络首发；公开数据库检索似未见 CSSCI / 北大核心收录记录（[维普期刊检索](https://qikan.cqvip.com/)） | 1 组 |
+| 《DeepSeek赋能教育强国建设：技术优势、态度审视与推进建议》 | 《中国教育信息化》2025 年第 3 期；**RCCSE 中国核心学术期刊、AMI 扩展期刊**（[期刊简介](https://jyxx.cbpt.cnki.net/wkg/webpublication/index.aspx)） | 1 组 |
+| 《生成式人工智能赋能高校图书馆思政教育：理论逻辑、现实困境与实践路径——基于人机协同与价值理性的哲学建构》 | 《南昌师范学院学报》2025 年第 46 卷第 6 期；公开数据库检索似未见 CSSCI / 北大核心收录记录（[维普期刊检索](https://qikan.cqvip.com/)） | 1 组 |
 
 计数器（已收录论文数、核对线索组数、公开出处网址数）由 `assets/site.js` 自动汇总首页卡片上的 `data-items`、`data-sources` 属性，不需要手改数字。
 
